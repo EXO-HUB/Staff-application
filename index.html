@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Staff Application | Official Form</title>
+    <style>
+        /* DESIGN: Dark Theme / Professional UI */
+        body { 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            background-color: #0f0f13; 
+            color: #ffffff; 
+            display: flex; 
+            justify-content: center; 
+            padding: 40px 20px; 
+            margin: 0;
+        }
+        .form-card { 
+            background: #1a1a20; 
+            padding: 40px; 
+            border-radius: 15px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8); 
+            width: 100%; 
+            max-width: 650px; 
+            border-top: 6px solid #00a2ff; 
+        }
+        h2 { 
+            text-align: center; 
+            color: #00a2ff; 
+            margin-bottom: 5px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+        }
+        p.sub { 
+            text-align: center; 
+            font-size: 14px; 
+            color: #888; 
+            margin-bottom: 35px; 
+        }
+        label { 
+            display: block; 
+            margin-bottom: 10px; 
+            font-weight: 600; 
+            font-size: 14px; 
+            color: #00a2ff; 
+        }
+        input, select, textarea { 
+            width: 100%; 
+            padding: 14px; 
+            margin-bottom: 25px; 
+            border: 1px solid #333; 
+            border-radius: 8px; 
+            background: #25252d; 
+            color: white; 
+            box-sizing: border-box; 
+            font-size: 15px; 
+            transition: 0.3s;
+        }
+        input:focus, textarea:focus { 
+            border-color: #00a2ff; 
+            outline: none; 
+            box-shadow: 0 0 8px rgba(0, 162, 255, 0.3);
+        }
+        .device-info { 
+            background: rgba(0, 162, 255, 0.1); 
+            padding: 12px; 
+            border-radius: 8px; 
+            font-size: 13px; 
+            color: #00a2ff; 
+            margin-bottom: 25px; 
+            text-align: center; 
+            border: 1px dashed #00a2ff; 
+            font-weight: bold;
+        }
+        button { 
+            width: 100%; 
+            padding: 18px; 
+            border: none; 
+            border-radius: 8px; 
+            background: #00a2ff; 
+            color: white; 
+            font-weight: bold; 
+            cursor: pointer; 
+            font-size: 17px; 
+            transition: 0.4s; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        button:hover { 
+            background: #0081cc; 
+            transform: translateY(-3px); 
+            box-shadow: 0 5px 15px rgba(0, 162, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-card">
+    <h2>Staff Application Form</h2>
+    <p class="sub">Fill out all 10 fields carefully to apply for a staff position.</p>
+
+    <div id="device-check" class="device-info">Analyzing Hardware...</div>
+
+    <form id="appForm">
+        <label>1. What is your Roblox Username?</label>
+        <input type="text" id="q1" placeholder="Enter your full Roblox username" required>
+
+        <label>2. What is your Discord Tag or ID?</label>
+        <input type="text" id="q2" placeholder="e.g. Username#0000 or discord_id" required>
+
+        <label>3. How old are you?</label>
+        <input type="number" id="q3" placeholder="Enter your age" required>
+
+        <label>4. What position are you applying for?</label>
+        <select id="q4">
+            <option value="Moderator (MOD)">Moderator (MOD)</option>
+            <option value="Administrator (ADMIN)">Administrator (ADMIN)</option>
+        </select>
+
+        <label>5. Do you have any prior experience as a staff member?</label>
+        <textarea id="q5" rows="2" placeholder="List the games or groups you have worked with..." required></textarea>
+
+        <label>6. How many hours can you spend moderating daily?</label>
+        <input type="text" id="q6" placeholder="e.g. 4-6 hours per day" required>
+
+        <label>7. What would you do if you found someone using exploits or hacks?</label>
+        <textarea id="q7" rows="3" placeholder="Explain your disciplinary process..." required></textarea>
+
+        <label>8. How do you handle players being toxic or fighting in chat?</label>
+        <textarea id="q8" rows="3" placeholder="How would you resolve the conflict?" required></textarea>
+
+        <label>9. What makes you different from other applicants?</label>
+        <textarea id="q9" rows="3" placeholder="Why should we choose you over others?" required></textarea>
+
+        <label>10. Do you promise to never abuse your powers and follow the rules?</label>
+        <select id="q10">
+            <option value="Yes, I solemnly promise.">Yes, I solemnly promise.</option>
+            <option value="No, I cannot promise that.">No, I cannot promise that.</option>
+        </select>
+
+        <input type="hidden" id="deviceType">
+
+        <button type="submit" id="submitBtn">Submit Application</button>
+    </form>
+</div>
+
+<script>
+    // 1. HARDWARE DETECTION (PC or Mobile)
+    const deviceBox = document.getElementById('device-check');
+    const deviceInput = document.getElementById('deviceType');
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const deviceName = isMobile ? "MOBILE (CP)" : "DESKTOP (PC)";
+    
+    deviceBox.innerText = "System Logged: " + deviceName;
+    deviceInput.value = deviceName;
+
+    // 2. FORM SUBMISSION TO DISCORD
+    document.getElementById('appForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.innerText = "SENDING...";
+        submitBtn.disabled = true;
+
+        // WEBHOOK URL INTEGRATED
+        const webhookURL = "https://discord.com/api/webhooks/1498897467121336360/ugnHfowB6eANuq0Di7Y1uaHiu7mSwFYDRY8QS7C6boDA5sDytODAWDwIBC6g2DB1C0wQ";
+
+        const formData = {
+            embeds: [{
+                title: "📩 NEW STAFF APPLICATION",
+                color: 5814783, 
+                description: "A new candidate has submitted their application.",
+                fields: [
+                    { name: "1. Roblox Username", value: document.getElementById('q1').value, inline: true },
+                    { name: "2. Discord Tag", value: document.getElementById('q2').value, inline: true },
+                    { name: "3. Age", value: document.getElementById('q3').value, inline: true },
+                    { name: "4. Position", value: document.getElementById('q4').value, inline: true },
+                    { name: "Hardware Used", value: document.getElementById('deviceType').value, inline: true },
+                    { name: "5. Experience", value: document.getElementById('q5').value },
+                    { name: "6. Daily Hours", value: document.getElementById('q6').value },
+                    { name: "7. Handling Exploits", value: document.getElementById('q7').value },
+                    { name: "8. Handling Toxicity", value: document.getElementById('q8').value },
+                    { name: "9. Why choose them?", value: document.getElementById('q9').value },
+                    { name: "10. Oath", value: document.getElementById('q10').value }
+                ],
+                footer: { text: "Roblox Management System • Hardware Verified" },
+                timestamp: new Date()
+            }]
+        };
+
+        fetch(webhookURL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        })
+        .then(() => {
+            // ENGLISH NOTIFICATION AS REQUESTED
+            alert("Application Successfully Submitted! Please wait for the announcement to see if you have passed or not.");
+            document.getElementById('appForm').reset();
+            submitBtn.innerText = "SUBMIT APPLICATION";
+            submitBtn.disabled = false;
+            deviceBox.innerText = "System Logged: " + deviceName;
+        })
+        .catch(err => {
+            alert("Error sending application. Please make sure the Webhook is valid.");
+            submitBtn.innerText = "SUBMIT APPLICATION";
+            submitBtn.disabled = false;
+        });
+    });
+</script>
+
+</body>
+</html>
